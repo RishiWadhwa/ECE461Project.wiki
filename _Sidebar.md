@@ -1,4 +1,4 @@
-**GameVault Wiki**
+**HaaS Wiki**
 
 - [Home](Home)
 - [Project Plan](Project-Plan)

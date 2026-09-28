@@ -1,8 +1,8 @@
-# GameVault — HaaS Proof of Concept
+# HaaS Proof of Concept
 
-Welcome to the wiki for **GameVault**, our ECE 461 Hardware-as-a-Service (HaaS) proof of concept, inspired by the University of Utah [POWDER](https://powderwireless.net/) program.
+Welcome to the wiki for our ECE 461 Hardware-as-a-Service (HaaS) proof of concept, inspired by the University of Utah [POWDER](https://powderwireless.net/) program.
 
-**The idea:** users sign in, form or join a **team** (think family/friend group), and check out / check in shared **consoles** and **cartridges** from one store-wide inventory. Anyone on a team can see and manage that team's active rentals together.
+**The idea:** users sign in, form or join a **project**, and check out / check in shared **HWSet1** and **HWSet2** units from one system-wide inventory. Anyone on a project can see and manage that project's active checkouts together.
 
 This wiki is the living companion to the repo's README — use it to browse the project plan, architecture, backlog, and API surface without digging through commit history.
 
@@ -34,9 +34,9 @@ This wiki is the living companion to the repo's README — use it to browse the 
 | ID | Need |
 | --- | --- |
 | SN0 | Accepted quality and reliability metrics |
-| SN1 | Secure user accounts and teams |
-| SN2 | View status of all consoles and cartridges in the store |
-| SN3 | Request available consoles / cartridges |
-| SN4 | Checkout and manage rented consoles / cartridges |
-| SN5 | Check-in rentals and refresh store availability |
-| SN6 | Deliver PoC on schedule, with room to scale |
+| SN1 | Create and maintain secure user accounts and projects on the system |
+| SN2 | View the status of all hardware resources in the system |
+| SN3 | Request available hardware resources |
+| SN4 | Checkout and manage these resources |
+| SN5 | Check-in the resources and get status of all hardware resources in the system |
+| SN6 | Deliver PoC within schedule constraints, with support for scalability |

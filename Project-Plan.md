@@ -34,7 +34,7 @@ Roles are a starting split, not hard ownership — work is assigned per sprint f
 | Phase | Goal |
 | --- | --- |
 | Phase 1 | Plan, board, toolchain |
-| Phase 2 | Hardware and user/team data in MongoDB, APIs used by the app (no hard-coded page data), cloud URL for TAs |
+| Phase 2 | Hardware and user/project data in MongoDB, APIs used by the app (no hard-coded page data), cloud URL for TAs |
 
 ## Collaboration tools
 
