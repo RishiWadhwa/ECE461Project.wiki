@@ -19,9 +19,9 @@ Discussed with the team; not the Python/Flask default from the [AppDev template]
 
 ```
 React client
-    ├── Node.js API     users, login, teams
-    └── Java API        consoles / cartridges, checkout, check-in
-            └── MongoDB (users, teams, hardwareSets)
+    ├── Node.js API     users, login, projects
+    └── Java API        HWSet1 / HWSet2, checkout, check-in
+            └── MongoDB (users, projects, hardwareSets)
 ```
 
 The React client is split into the two panels from the course spec — **User Management** and **Resource Management**. It talks to two backend APIs — Node.js for users/projects, Java for HWSet1/HWSet2 checkout/check-in — both reading and writing a shared MongoDB instance (`users`, `projects`, `hardwareSets`).
@@ -32,8 +32,8 @@ The React client is split into the two panels from the course spec — **User Ma
 
 ```
 client/          React app
-server-js/       Node.js user + team API
-server-java/     Java hardware (console / cartridge) API
+server-js/       Node.js user + project API
+server-java/     Java hardware API
 README.md
 ```
 
