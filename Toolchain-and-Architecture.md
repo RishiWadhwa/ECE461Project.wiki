@@ -24,7 +24,7 @@ React client
             └── MongoDB (users, teams, hardwareSets)
 ```
 
-The React client is split into the two panels from the course spec — **User/Team Management** and **Console & Cartridge Rentals**. It talks to two backend APIs — Node.js for users/teams, Java for console/cartridge checkout/check-in — both reading and writing a shared MongoDB instance (`users`, `teams`, `hardwareSets`).
+The React client is split into the two panels from the course spec — **User Management** and **Resource Management**. It talks to two backend APIs — Node.js for users/projects, Java for HWSet1/HWSet2 checkout/check-in — both reading and writing a shared MongoDB instance (`users`, `projects`, `hardwareSets`).
 
 > High-level sketch: `docs/architecture/sketch.svg` in the main repo (edit directly, or recreate in draw.io if the team prefers).
 
@@ -42,14 +42,14 @@ README.md
 | ID | Need / requirement |
 | --- | --- |
 | SN0 | Accepted quality and reliability metrics |
-| SN1 | Secure user accounts and teams |
-| SN2 | View status of all consoles and cartridges in the store |
-| SN3 | Request available consoles / cartridges |
-| SN4 | Checkout and manage rented consoles / cartridges |
-| SN5 | Check-in rentals and refresh store availability |
-| SN6 | Deliver PoC on schedule, with room to scale |
-| SR1 | Delivered within schedule, with periodic stakeholder updates |
-| SR2 | Front-end for inputs and outputs |
-| SR3 | Encrypted user-id and password |
-| SR4 | Create new teams or join existing ones |
-| SR5 | Database for users, team codes, team details, and console/cartridge data |
+| SN1 | Create and maintain secure user accounts and projects on the system |
+| SN2 | View the status of all hardware resources in the system |
+| SN3 | Request available hardware resources |
+| SN4 | Checkout and manage these resources |
+| SN5 | Check-in the resources and get status of all hardware resources in the system |
+| SN6 | Deliver PoC within schedule constraints, with support for scalability |
+| SR1 | PoC shall be delivered within budget and schedule constraint, with periodic stakeholder updates |
+| SR2 | PoC App shall have a front-end web application that allows users to enter inputs and views outputs |
+| SR3 | PoC App shall have a mechanism for encrypting user-id and password |
+| SR4 | PoC App shall have a mechanism for creating new projects or accessing existing projects |
+| SR5 | PoC App shall have a database for maintaining user login credentials, project codes, project details, resource details |
