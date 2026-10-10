@@ -2,40 +2,58 @@
 
 ## Chosen stack
 
-Discussed with the team; not the Python/Flask default from the [AppDev template](https://github.com/ashwin-ram03/AppDevProjectTemplate).
+The Python/Flask default from the [AppDev template](https://github.com/ashwin-ram03/AppDevProjectTemplate), with a React + TypeScript frontend. Any change to this stack needs TA sign-off first.
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Frontend | React | Course-recommended UI; component model fits login, teams, and hardware panels |
-| Backend | Node.js (JavaScript) **and** Java | JS for auth/session and React-friendly JSON APIs; Java for hardware checkout rules and concurrent resource updates |
-| Database | MongoDB | Course-recommended; document model fits users, teams, and hardware sets |
-| API style | REST over HTTP | Matches the template's route split (`/login`, `/create_team`, `/check_out`, `/check_in`, …) |
-| Auth | Hashed passwords (bcrypt or equivalent); no plaintext credentials | SR3 / SN1 |
-| Testing | Jest (JS), JUnit (Java) | Unit tests around login, team membership, and checkout math |
-| Hosting (Phase 2) | Cloud URL (Render, Railway, or Heroku) | R2-3: TAs must open the app in a browser |
+| Frontend | React 19 + TypeScript, built with Vite | Course-recommended UI. Components fit the sign-in, projects and hardware pages, and TypeScript catches API shape mismatches at build time |
+| Backend | Python + Flask (one REST API) | Course default. One service owns users, projects and hardware, so checkout rules and the database live in one place |
+| Database | MongoDB | Course-recommended. The document model fits users, projects and hardware sets |
+| API style | REST over HTTP, JSON bodies | Matches the template's routes (`/login`, `/create_project`, `/check_out`, `/check_in`, …). See [[API Reference]] |
+| Auth | Hashed passwords (bcrypt); no plaintext credentials | SR3 / SN1 |
+| Testing | Vitest (frontend), pytest (backend), Postman (API checks) | Unit tests for validation, number parsing, the API client and the request queue; API tests for each route |
+| Lint | oxlint (frontend) | Fast, no configuration needed, runs before every PR |
+| Containers | Docker | Same environment locally and in the cloud |
+| Hosting (Phase 2) | Cloud free tier (Heroku or similar), reachable by URL | R2-3: TAs must open the app in a browser |
 | CI | GitHub Actions (Phase 2) | Lint + tests on PRs |
 
-## Planned service split
+## Service split
 
 ```
-React client
-    ├── Node.js API     users, login, projects
-    └── Java API        HWSet1 / HWSet2, checkout, check-in
-            └── MongoDB (users, projects, hardwareSets)
+React client (haas-app/)
+    └── api.ts ──REST──> Flask API   users, login, projects, HWSet1 / HWSet2
+                              └── MongoDB (users, projects, hardwareSets)
+
+    dev only: mock-api.ts + mock-db.ts answer the same routes in memory
 ```
 
-The React client is split into the two panels from the course spec — **User Management** and **Resource Management**. It talks to two backend APIs — Node.js for users/projects, Java for HWSet1/HWSet2 checkout/check-in — both reading and writing a shared MongoDB instance (`users`, `projects`, `hardwareSets`).
+The React client has three pages (Sign In, Projects, Hardware). Every request goes through one module, `api.ts`, to a single Flask API, which reads and writes MongoDB (`users`, `projects`, `hardwareSets`). The client never talks to the database directly.
 
-> High-level sketch: `docs/architecture/sketch.svg` in the main repo (edit directly, or recreate in draw.io if the team prefers).
+Until the Flask API is live, `npm run dev` serves a **mock API** from the Vite dev server with the same routes and error codes (`docs/api_calls.pdf`). Setting `VITE_API_URL` points the client at the real backend instead. See [[Frontend Design]] for how the client is built.
 
-## Planned repo layout
+> High-level sketch: `docs/architecture/sketch.svg` in the main repo. It still shows the earlier Node.js + Java split and needs redrawing for the Flask API.
+
+## Repo layout
 
 ```
-client/          React app
-server-js/       Node.js user + project API
-server-java/     Java hardware API
+haas-app/        React + TypeScript client (Vite), with the dev-only mock API
+  src/           pages, API client, validation, number classes, request queue
+docs/            API call spec, architecture sketch, notes
 README.md
 ```
+
+The Flask backend directory has not been added to `dev` yet.
+
+## Frontend commands
+
+Run from `haas-app/`:
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Dev server. Uses the mock API unless `VITE_API_URL` is set. Seeded login: `testuser` / `test1234`, project `demoproj1` |
+| `npm test` | Runs every Vitest suite once |
+| `npm run lint` | oxlint |
+| `npm run build` | Typecheck (`tsc -b`) and production build |
 
 ## Stakeholder needs and system requirements
 

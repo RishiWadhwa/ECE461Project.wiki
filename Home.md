@@ -2,7 +2,7 @@
 
 Welcome to the wiki for our ECE 461 Hardware-as-a-Service (HaaS) proof of concept, inspired by the University of Utah [POWDER](https://powderwireless.net/) program.
 
-**The idea:** users sign in, form or join a **project**, and check out / check in shared **HWSet1** and **HWSet2** units from one system-wide inventory. Anyone on a project can see and manage that project's active checkouts together.
+**The idea:** users sign in, create or access a **project** by its ID, and check out / check in shared **HWSet1** and **HWSet2** units from one system-wide inventory. The database tracks how many units each project holds.
 
 This wiki is the living companion to the repo's README — use it to browse the project plan, architecture, backlog, and API surface without digging through commit history.
 
@@ -13,9 +13,10 @@ This wiki is the living companion to the repo's README — use it to browse the 
 | Page | What's there |
 | --- | --- |
 | [[Project Plan]] | Team roster, roles, Agile Scrum methodology, sprint cadence, branching model |
-| [[Toolchain and Architecture]] | Stack choices and why, service split diagram, repo layout, high-level sketch |
+| [[Toolchain and Architecture]] | Stack choices and why (React + TypeScript, Flask, MongoDB), service split, repo layout, commands |
+| [[Frontend Design]] | Pages, modules, and the design decisions behind the React client |
 | [[User Stories and Backlog]] | All features, user stories, research spikes, tech debt, stretch goals |
-| [[API Reference]] | Planned REST endpoints and the MVP feature checklist |
+| [[API Reference]] | REST endpoints, error codes, and the MVP feature checklist |
 | [[Contributing]] | Branching, PR flow, and how issues vs. the story board are kept separate |
 
 ---

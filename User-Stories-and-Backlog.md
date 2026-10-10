@@ -15,7 +15,7 @@ Create a **GitHub Project** named `HaaS User Stories` with columns **Backlog**, 
 | US-03 | User story | As a user, I want my password stored hashed (never plaintext) so that my account stays secure if the database is exposed. | 5 | 2 | SN1, SR3 |
 | US-04 | User story | As a signed-in user, I want to create a project with a name, description, and ProjectID so that users can share one hardware pool. | 3 | 2 | SN1, SR4, SR5 |
 | US-05 | User story | As a signed-in user, I want to login to an existing project by ProjectID so that I can see and manage checkouts with that project. | 3 | 2 | SN1, SR4 |
-| US-06 | User story | As a signed-in user, I want to see the projects I belong to so that I can pick one before checking out HWSet1 or HWSet2. | 2 | 2 | SN1, SR2, SR5 |
+| US-06 | User story | As a signed-in user, I want to see the projects I belong to so that I can pick one before checking out HWSet1 or HWSet2. *Deferred past the MVP: the list is commented out in `ProjectsView.tsx`.* | 2 | 2 | SN1, SR2, SR5 |
 
 ## Feature 2 — Resource management
 
@@ -40,17 +40,17 @@ Create a **GitHub Project** named `HaaS User Stories` with columns **Backlog**, 
 | ID | Type | Item | Points | Phase |
 | --- | --- | --- | --- | --- |
 | RS-01 | Research | Spike: MongoDB schema for `users`, `projects`, and `hardwareSets` (capacity, availability, checked-out-per-project). | 2 | 1 |
-| RS-02 | Research | Spike: password hashing library and session/token approach for the Node.js API. | 2 | 1 |
-| RS-03 | Research | Spike: how Node.js and Java share MongoDB safely for concurrent checkout. | 3 | 1 |
-| RS-04 | Research | Spike: cloud host (Render / Railway / Heroku) for a React + Node + Java deploy. | 2 | 2 |
+| RS-02 | Research | Spike: password hashing library and session/token approach for the Flask API. | 2 | 1 |
+| RS-03 | Research | Spike: how the Flask API updates MongoDB atomically so concurrent checkouts can't oversell a hardware set. | 3 | 1 |
+| RS-04 | Research | Spike: cloud host (Render / Railway / Heroku) for a React + Flask + MongoDB deploy (Docker). | 2 | 2 |
 
 ## Technical debt (tracked early, paid in later sprints)
 
 | ID | Type | Item | Points | Phase |
 | --- | --- | --- | --- | --- |
-| TD-01 | Tech debt | Add Jest and JUnit smoke tests for login, create project, checkout, and check-in. | 3 | 2+ |
+| TD-01 | Tech debt | Add pytest smoke tests (backend; frontend already has Vitest suites) for login, create project, checkout, and check-in. | 3 | 2+ |
 | TD-02 | Tech debt | GitHub Actions to run tests on every PR. | 2 | 2+ |
-| TD-03 | Tech debt | Shared validation for checkout amounts (no negative, no over-capacity). | 2 | 2 |
+| TD-03 | Tech debt | Shared validation for checkout amounts (no negative, no over-capacity). Frontend and mock API done ([[Frontend Design]]); Flask must repeat the checks. | 2 | 2 |
 | TD-04 | Tech debt | Keep bugs on a separate Issues board from this story board. | 1 | 1 |
 
 ## Stretch goals (post-MVP, not required for Phase 1 or 2)
