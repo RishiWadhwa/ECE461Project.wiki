@@ -2,15 +2,17 @@
 
 ## Branching
 
-- `main` — phase deliverables only
-- `dev` — integration branch (current working branch)
-- `feature/<short-name>` — one story or spike per branch
+- `dev` — the main branch. Everything merges here; it replaces `main` as the branch the team works from
+- `frontend` — branched off `dev`; most of the React client is built here, then merged back into `dev`
+- `feature/db-connections` — branched off `dev`; Backend and DB push the Flask/MongoDB code that connects everything here
+- `feature/<short-name>` — any other single story or spike, branched off `dev`
+- `main` — kept only for phase submission snapshots
 
 ## Pull request flow
 
-1. Branch off `dev` as `feature/<short-name>` for a single story or spike from the [[User Stories and Backlog]] board.
-2. Open a PR into `dev` when the story is done. Reference the story ID (e.g. `US-04`) in the PR description.
-3. `dev` merges into `main` at phase submission time.
+1. Frontend work goes on `frontend`; backend and database work goes on `feature/db-connections`. Anything else gets its own `feature/<short-name>` off `dev`, for a single story or spike from the [[User Stories and Backlog]] board.
+2. Open a PR into `dev` when the story is done, and pull `dev` back into your branch often so `frontend` and `feature/db-connections` stay in step. Reference the story ID (e.g. `US-04`) in the PR description.
+3. `dev` is copied into `main` at phase submission time.
 
 ## Boards: keep them separate
 

@@ -18,14 +18,14 @@ Roles are a starting split, not hard ownership — work is assigned per sprint f
 - Work is planned as user stories, research spikes, and technical-debt items.
 - Each story is small enough for one person or a pair, written in three sentences or less, and mapped to a stakeholder need.
 - GitHub **Projects** holds user stories. GitHub **Issues** holds bugs and improvements. These are kept on **separate boards**, per course guidance — never mix them.
-- Changes land through pull requests into `dev`, then `main` for phase submissions.
+- Changes land through pull requests into `dev`, the main branch. `main` only receives phase submissions.
 
 ## Sprint cadence
 
 | Item | Plan |
 | --- | --- |
 | Sprint length | 1 week |
-| Sprint planning | Monday 3:00–4:00pm @ Senior Design Room |
+| Sprint planning | Monday 4:00–5:00pm @ UT Learning Lounge, EER floor 0 |
 | Standups | 3x / week, 10 min (Slack huddle or Zoom) |
 | Review + retro | Friday in lab/recitation |
 
@@ -49,8 +49,10 @@ Roles are a starting split, not hard ownership — work is assigned per sprint f
 
 ## Branching model
 
-- `main` — phase deliverables
-- `dev` — integration branch (current working branch)
-- `feature/<short-name>` — one story or spike per branch
+- `dev` — the main branch. Everything merges here; it replaces `main` as the branch the team works from
+- `frontend` — branched off `dev`; most of the React client is built here, then merged back into `dev`
+- `feature/db-connections` — branched off `dev`; Backend and DB push the Flask/MongoDB code that connects everything here
+- `feature/<short-name>` — any other single story or spike, branched off `dev`
+- `main` — kept only for phase submission snapshots
 
 See [[Contributing]] for the PR flow that moves code between these branches.

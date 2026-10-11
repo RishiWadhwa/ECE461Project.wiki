@@ -1,6 +1,6 @@
 # Frontend Design
 
-How the React client in `haas-app/` is built, and why. This covers the MVP merged into `dev` in October 2026.
+How the React client in `haas-app/` is built, and why. This covers the MVP merged into `dev` in October 2026, plus the compile-time typing and error-handling changes on the `frontend` branch (not yet merged into `dev`).
 
 ## Pages
 
@@ -20,9 +20,9 @@ The app has three pages in one browser window. It has no tabs and no router.
 
 | Module | Responsibility |
 | --- | --- |
-| `api.ts` | The only code that talks to the server. One function per route, an 8 s timeout, and errors turned into `ApiError` / `NetworkError` |
+| `api.ts` | The only code that talks to the server. One function per route, an 8 s timeout, and errors turned into `ApiError` / `NetworkError`. Calls that send user input only accept validated types |
 | `errors.ts` | The error classes (see below) and `errorMessage()`, which turns any error into display text |
-| `validation.ts` | Input rules. Throws `ValidationError` with a message per field |
+| `validation.ts` | Input rules. Throws `ValidationError` with a message per field, and returns the checked value as a validated type |
 | `math.ts` | `Integer`, `Double` and `Float` number classes |
 | `session.ts` | Queue of in-flight hardware requests, wiped on sign-out |
 | `connection.ts` | Tracks whether the server is reachable, and retries every 5 s while offline |
@@ -46,10 +46,10 @@ All the error types extend `AppError`:
 - `ValidationError` carries one message per field (`userID`, `password`, `projectID`, `quantity`), so the page can show it under the right input.
 - `ApiError` carries the HTTP status, with `isAuth()`, `isNotFound()`, `isConflict()` and `isServer()` helpers.
 - `NetworkError` means no response at all (the server is down, or the request timed out).
-- `NumberFormatError` comes from the number classes.
+- `NumberFormatError` comes from the number classes. It carries a `reason` (`"empty"`, `"decimal"`, `"invalid"` or `"outOfRange"`), so callers can react to the kind of failure without reading the message.
 
 ### Rules separate from error types
-`errors.ts` defines what an error is; `validation.ts` decides when to throw one. Every message the user sees lives in `validation.ts`.
+`errors.ts` defines what an error is; `validation.ts` decides when to throw one. Rule messages live in `validation.ts`; the messages for a quantity that isn't a number live in `HardwareSetCard.tsx` (see below).
 
 | Rule | Value |
 | --- | --- |
@@ -71,14 +71,29 @@ JavaScript's `Number()` accepts input a user wouldn't mean: `""` becomes 0, `"1e
   Both throw `NumberFormatError`, so any instance that exists is valid.
 - `Integer` accepts digits with an optional sign, and nothing beyond `MAX_SAFE_INTEGER`.
 - `Double` and `Float` accept plain decimals (`2.5`, `.5`) but **reject exponent notation** (`1e0`). `Float` also rounds to 32-bit precision and rejects values outside the float range.
-- **Only `Integer` is an accepted quantity.** `parseQuantity()` uses `Double` only to recognize decimals, so the user gets the right message:
+- `Float.valueOf()` reads text through `Double.valueOf()`, then narrows it, so the text rules live in one place.
+- **Only `Integer` is an accepted quantity.** `parseQuantity()` is gone: `HardwareSetCard.tsx` calls `Integer.valueOf()` and picks the message from the error's `reason`. The messages sit in a `Record<NumberFormatReason, string>`, so adding a new reason fails the build until it has a message.
 
-| Typed | Message |
-| --- | --- |
-| `2.5`, `5.0` | Quantity must be a whole number, not a double! |
-| `1e0`, `abc`, blank | Quantity must be a whole number! |
-| `0`, `-3` | Quantity must be greater than 0! |
-| more than available | Only N units available |
+| Typed | Reason | Message |
+| --- | --- | --- |
+| blank | `empty` | Quantity is required! |
+| `2.5`, `5.0` | `decimal` | Quantity must be a whole number, not a decimal! |
+| `1e0`, `abc` | `invalid` | Quantity must be a whole number! |
+| `99999999999999999` | `outOfRange` | Quantity is too large! |
+| `0`, `-3` | — | Quantity must be greater than 0! |
+| more than available | — | Only N units available |
+
+### Validated types: unchecked input is a compiler error
+Each validator returns its input as a *branded* type that only it can create (the brand is an unexported `unique symbol`, so it exists only for the type checker and costs nothing at runtime):
+
+| Validator | Returns | Only accepted by |
+| --- | --- | --- |
+| `validateCreds(..., "signIn")` | `SignInCredentials` | `api.login` |
+| `validateCreds(..., "signUp")` | `NewUserCredentials` | `api.addUser` |
+| `validateProjectID()` | `ProjectID` | `api.joinProject`, `api.createProject` (via `NewProject`) |
+| `validateQuantity()` | `Quantity` | `api.checkOut`, `api.checkIn` |
+
+Passing a raw string or `Integer` to these API calls fails `npm run build`, so input can't reach the server without going through its validator. `validateCreds` uses overloads, so sign-in checks alone can't be used to create an account. `Project` keeps a plain string ID, because it also describes what the server sends back.
 
 ### Request queue (`session.ts`)
 A hashtable (`Map`) keyed by `projectID:hwSet`:

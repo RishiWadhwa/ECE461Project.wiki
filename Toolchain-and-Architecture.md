@@ -42,7 +42,7 @@ docs/            API call spec, architecture sketch, notes
 README.md
 ```
 
-The Flask backend directory has not been added to `dev` yet.
+The backend is not on `dev` yet. It is being built on `feature/db-connections`, which so far adds `mongodb/` (`connection.py` for the database connection, `user/queries.py` for the user collection).
 
 ## Frontend commands
 
